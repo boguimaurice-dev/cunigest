@@ -1,0 +1,11 @@
+{
+  "name": "cunigest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CuniGest — gestion complète d’un élevage de lapins, avec assistant vocal expert.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-isolation=none tests/*.test.mjs"
+  }
+}
