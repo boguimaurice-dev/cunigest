@@ -139,3 +139,8 @@ carnetlapin/
 | ![Animaux](docs/screenshots/03-animals.png) | ![Animaux mobile](docs/screenshots/06-animals-mobile.png) |
 
 ![Assistant vocal](docs/screenshots/04-assistant.png)
+
+## Déploiement
+
+- En ligne (GitHub Pages) : https://boguimaurice-dev.github.io/cunigest/
+- Source : https://github.com/boguimaurice-dev/cunigest
