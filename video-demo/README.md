@@ -3,7 +3,7 @@
 Vidéo de présentation verticale (portrait), en français, générée entièrement en local.
 
 - **Fichier final** : `video-demo/cunigest-demo.mp4`
-- **Format** : MP4 H.264 High, `yuv420p`, 1080×1920, 30 i/s, 39,2 s, `faststart` (moov avant mdat), sans piste audio — compatible WhatsApp, TikTok, etc.
+- **Format** : MP4 H.264 High, `yuv420p`, 1080×1920, 30 i/s, 39,2 s, `faststart` (moov avant mdat), **voix off française + musique de fond** (AAC 48 kHz stéréo, −15 LUFS) — compatible WhatsApp, TikTok, etc.
 - **Ressources** : uniquement les captures de `docs/screenshots/`, les polices système Windows (`segoeui.ttf`, `segoeuib.ttf`) et des formes dessinées par code. Aucun téléchargement.
 
 ## Régénérer la vidéo
@@ -55,3 +55,34 @@ Tout est dans `video-demo/generate_video.py` :
 - `icon_rabbit`, `icon_heart`, `icon_cross`, `icon_bowl`, `icon_economy`, `icon_check` : icônes vectorielles dessinées avec Pillow.
 
 Le code de l’application n’est pas touché : ce dossier est autonome.
+
+## Voix off et musique (ajoutées le 29/12/2026)
+
+Le générateur `generate_video.py` produit une vidéo muette. La bande-son est ajoutée en une
+passe ffmpeg par-dessus le MP4 (copie de flux vidéo) :
+
+1. **Voix off** : Kokoro-82M local (`tools/kokoro`, voix `ff_siwis`, 24 kHz mono), une phrase
+   par scène, calée sur le début de la scène (+0,15 s), vitesse ajustée pour tenir dans le
+   créneau de la scène.
+2. **Musique** : `music_bed.py` de la compétence `narrated-video` (marimba + basse + shaker),
+   39,2 s, volume 0,20, fondu de sortie 1,6 s.
+3. **Mix** : `adelay` par piste → `amix` voix → `amix` musique →
+   `loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo`,
+   sortie AAC 160 kbit/s 48 kHz stéréo, `-c:v copy`.
+
+| Scène | Texte de la voix off |
+| ----- | -------------------- |
+| 1 | « CuniGest : l’app de votre élevage de lapins. » |
+| 2 | « Le tableau de bord résume l’effectif, les alertes et les revenus. » |
+| 3 | « Chaque animal a sa fiche : race, âge, poids, clapier. » |
+| 4 | « Saillies, gestation, mises bas et sevrages. » |
+| 5 | « Traitements, vaccinations, coûts et délais d’attente. » |
+| 6 | « Stocks d’aliments, seuils d’alerte et ration quotidienne. » |
+| 7 | « Recettes, dépenses, résultat net et trésorerie. » |
+| 8 | « Et un assistant vocal qui répond avec vos chiffres, même hors ligne. » |
+| 9 | « Installez CuniGest sur votre téléphone. Gratuit au départ, vos données restent chez vous. » |
+
+Contrôle : `ffprobe` (aac, 48000 Hz, 2 canaux, durée 39,2 s), `volumedetect`
+(mean −18 dB, max −4 dB), aucun silence > 0,8 s, `ebur128` ≈ −15 LUFS.
+La version muette d’origine est conservée hors dépôt dans
+`%LOCALAPPDATA%\hermes\cache\scratch\cuni_vo\cunigest-demo-muet.mp4`.
